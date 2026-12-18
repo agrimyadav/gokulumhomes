@@ -56,7 +56,7 @@ Without the variable, the form shows a calm message pointing to Call and WhatsAp
 3. Point `gokulumhomes.com` at Vercel (Vercel → Domains). `site.url` in `content/site.ts` is already `https://gokulumhomes.com`; it drives the canonical URLs, the sitemap and the Open Graph links.
 4. After the first deploy, submit `https://gokulumhomes.com/sitemap.xml` in Google Search Console.
 
-Node 20 or newer.
+Node 22 or newer (set in `package.json` → `engines`; Vercel uses its latest supported version).
 
 ---
 
