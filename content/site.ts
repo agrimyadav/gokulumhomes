@@ -111,6 +111,11 @@ export const site = {
   upcoming: {
     heading: ["Next homes,", "by invitation."],
     body: "New homes are shown privately before they are announced. Leave your details and we will call you first.",
+    image: {
+      src: "/media/upcoming/next-home.jpg",
+      alt: "Architectural visualisation of an upcoming home: a white-framed façade with planted terraces, curved balconies and a slatted timber gate, set among trees",
+      caption: "Coming soon — architectural visualisation",
+    },
   },
 } as const;
 

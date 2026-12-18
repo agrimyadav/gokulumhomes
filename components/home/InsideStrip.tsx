@@ -31,7 +31,7 @@ export function InsideStrip() {
             <div>
               <Lines id="inside-title" lines={["Inside", <><em>Luxera</em>.</>]} className="font-display text-h1" />
               <p className="mt-6 max-w-xs text-taupe-ink">
-                Stone, fabric and amber light. A few moments from our newest home in DLF Phase IV.
+                Stone, fabric and amber light. A few moments from our newest home in DLF Phase I.
               </p>
             </div>
           </div>

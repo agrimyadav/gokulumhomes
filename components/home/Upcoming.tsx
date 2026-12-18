@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import { Lines } from "@/components/ui/Lines";
+import { Img } from "@/components/ui/Img";
 import { EnquiryForm } from "@/components/layout/EnquiryForm";
 import { UPCOMING_ENQUIRY } from "@/lib/enquiry";
 
@@ -14,6 +15,20 @@ export function Upcoming() {
           <p className="mt-8 max-w-text text-lead text-taupe-ink" data-reveal="fade">
             {site.upcoming.body}
           </p>
+          <figure className="mt-14 lg:mt-20">
+            <div className="border hairline p-2.5 sm:p-3">
+              <div className="relative aspect-[4/3] overflow-hidden bg-stone" data-reveal="drift">
+                <Img
+                  src={site.upcoming.image.src}
+                  alt={site.upcoming.image.alt}
+                  fill
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+            <figcaption className="label mt-3 text-taupe-ink">{site.upcoming.image.caption}</figcaption>
+          </figure>
         </div>
         <div className="lg:col-span-5 lg:col-start-8 lg:pt-6" data-reveal="fade">
           <p className="font-display text-h3">Register your interest</p>
