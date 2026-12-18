@@ -1,3 +1,14 @@
 node_modules/
-.cache/
-public
+.next/
+out/
+.env*.local
+.env
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# Old-project originals (229 MB). They live in git history on `master`
+# under static/images/perojects/, and on the live site. See README → Media.
+source-media/projects/
+.media-tmp/

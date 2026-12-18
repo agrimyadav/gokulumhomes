@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+@theme {
+  /* Palette, taken from the homes themselves */
+  --color-ivory: #f4efe7;
+  --color-stone: #e4dcd0;
+  --color-taupe: #8c7f72; /* hairlines and large type only (3.4:1 on ivory) */
+  --color-taupe-ink: #665a50; /* secondary text: 5.6:1 ivory, 4.9:1 stone */
+  --color-mist: #a89c8f; /* secondary text on espresso: 6.4:1 */
+  --color-espresso: #1e1b18;
+  --color-espresso-2: #2a2622;
+  --color-amber: #c39a62; /* accents only, never a fill */
+  --color-amber-deep: #8a6a3e; /* focus ring on light grounds (4.4:1) */
+  --color-slate: #5b6770;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Type */
+  --font-display: var(--font-instrument), "Times New Roman", serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(3.25rem, 1.1rem + 8.4vw, 10rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: clamp(2.75rem, 1.4rem + 5vw, 7rem);
+  --text-h1--line-height: 0.95;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h2: clamp(2.25rem, 1.4rem + 3.4vw, 4.75rem);
+  --text-h2--line-height: 1.02;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: clamp(1.625rem, 1.25rem + 1.5vw, 2.75rem);
+  --text-h3--line-height: 1.1;
+  --text-lead: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  --text-lead--line-height: 1.55;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.6;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.2em;
+
+  /* Motion */
+  --ease-gk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-ui: 400ms;
+  --duration-reveal: 1100ms;
+
+  /* Layout */
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
+  --spacing-section: clamp(6rem, 3rem + 10vw, 13rem);
+  --container-page: 1600px;
+  --container-text: 34rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-espresso);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 5rem;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-espresso);
+    color: var(--color-ivory);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber-deep);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-amber);
+  }
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+  button {
+    cursor: pointer;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .page-x {
+    padding-inline: var(--spacing-gutter);
+  }
+  .label {
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .hairline {
+    border-color: color-mix(in srgb, var(--color-taupe) 35%, transparent);
+  }
+  .on-dark .hairline,
+  .hairline-dark {
+    border-color: color-mix(in srgb, var(--color-mist) 28%, transparent);
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size var(--duration-ui) var(--ease-gk);
+  }
+  .link-underline:hover {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+  .link-grow {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size var(--duration-ui) var(--ease-gk);
+  }
+  .link-grow:hover,
+  .group:hover .link-grow,
+  .link-grow:focus-visible {
+    background-size: 100% 1px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+    font-size: var(--text-small);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border: 1px solid currentColor;
+    transition:
+      background-color var(--duration-ui) var(--ease-gk),
+      color var(--duration-ui) var(--ease-gk),
+      border-color var(--duration-ui) var(--ease-gk);
+  }
+  .btn-solid {
+    background: var(--color-espresso);
+    color: var(--color-ivory);
+    border-color: var(--color-espresso);
+  }
+  .btn-solid:hover {
+    background: var(--color-espresso-2);
+  }
+  .btn-ghost:hover {
+    background: var(--color-espresso);
+    color: var(--color-ivory);
+    border-color: var(--color-espresso);
+  }
+  .on-dark .btn-ghost:hover {
+    background: var(--color-ivory);
+    color: var(--color-espresso);
+    border-color: var(--color-ivory);
+  }
+  .on-dark .btn-solid {
+    background: var(--color-ivory);
+    color: var(--color-espresso);
+    border-color: var(--color-ivory);
+  }
+  .on-dark .btn-solid:hover {
+    background: var(--color-stone);
+  }
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-taupe) 60%, transparent);
+    padding: 0.65rem 0;
+    font-size: 1rem;
+    color: inherit;
+    border-radius: 0;
+    transition: border-color var(--duration-ui) var(--ease-gk);
+  }
+  .field:focus {
+    outline: none;
+    border-bottom-color: var(--color-amber-deep);
+    box-shadow: 0 1px 0 0 var(--color-amber-deep);
+  }
+  .on-dark .field:focus {
+    border-bottom-color: var(--color-amber);
+    box-shadow: 0 1px 0 0 var(--color-amber);
+  }
+  .field[aria-invalid="true"] {
+    border-bottom-color: #9a4a3a;
+  }
+  .scrim-b {
+    background: linear-gradient(to top, rgb(20 17 15 / 0.72), rgb(20 17 15 / 0.25) 45%, rgb(20 17 15 / 0) 75%);
+  }
+  .scrim-full {
+    background: linear-gradient(to top, rgb(20 17 15 / 0.6), rgb(20 17 15 / 0.1) 55%, rgb(20 17 15 / 0.3));
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion. Hidden initial states apply ONLY when <html> has .motion,    */
+/* which the head script adds and removes again if JS never confirms.  */
+/* ------------------------------------------------------------------ */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line-mask > span {
+  display: block;
+}
+html.motion [data-reveal="lines"] .line-mask > span {
+  transform: translate3d(0, 108%, 0);
+  transition: transform var(--duration-reveal) var(--ease-gk);
+  transition-delay: calc(var(--i, 0) * 90ms + var(--delay, 0ms));
+}
+html.motion [data-reveal="lines"].is-in .line-mask > span {
+  transform: none;
+}
+
+html.motion [data-reveal="fade"] {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+  transition:
+    opacity var(--duration-reveal) var(--ease-gk),
+    transform var(--duration-reveal) var(--ease-gk);
+  transition-delay: var(--delay, 0ms);
+}
+html.motion [data-reveal="fade"].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* The clip goes on the children: a fully clipped target never "intersects". */
+html.motion [data-reveal="curtain"] > * {
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 1300ms var(--ease-gk),
+    transform 1800ms var(--ease-gk);
+  transition-delay: var(--delay, 0ms);
+}
+html.motion [data-reveal="curtain"] img,
+html.motion [data-reveal="drift"] img {
+  transform: scale(1.08);
+  transition: transform 1800ms var(--ease-gk);
+  transition-delay: var(--delay, 0ms);
+}
+html.motion [data-reveal="curtain"].is-in > * {
+  clip-path: inset(0 0 0 0);
+}
+html.motion [data-reveal="curtain"].is-in img,
+html.motion [data-reveal="drift"].is-in img {
+  transform: none;
+}
+
+/* Reduced motion: simple fades only */
+html.motion-lite [data-reveal] {
+  opacity: 0;
+  transition: opacity 600ms linear;
+}
+html.motion-lite [data-reveal].is-in {
+  opacity: 1;
+}
+
+/* Intro overlay is only visible when the head script decided to play it. */
+.intro-overlay {
+  display: none;
+}
+html.intro .intro-overlay {
+  display: flex;
+}
+html.intro body {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom cursor only for fine pointers */
+@media (hover: none), (pointer: coarse) {
+  .gk-cursor {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Home: hero + pinned chapters                                        */
+/* ------------------------------------------------------------------ */
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .hero-follow { margin-top: -100vh; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .hero-track { height: 100vh; }
+  .chapter-track { height: auto !important; }
+  .chapter-track > .chapter-sticky { position: relative; }
+}
+
+@keyframes lbfade {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
