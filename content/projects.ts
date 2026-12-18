@@ -64,15 +64,15 @@ export const projects: Project[] = [
     slug: "gokulum-luxera",
     name: "Gokulum Luxera",
     latest: true,
-    area: "DLF Phase IV",
+    area: "DLF Phase I",
     city: "Gurugram",
     type: BF,
-    summary: "Our newest home in DLF Phase IV, finished down to the furniture.",
+    summary: "Our newest home in DLF Phase I, finished down to the furniture.",
     intro:
-      "Warm ivory walls, greige stone and amber light along every ceiling. Luxera is our newest home in DLF Phase IV: designed, built and furnished by us, with a courtyard deck and planted balconies to bring the garden in.",
+      "Warm ivory walls, greige stone and amber light along every ceiling. Luxera is our newest home in DLF Phase I: designed, built and furnished by us, with a courtyard deck and planted balconies to bring the garden in.",
     facts: {
       type: BF,
-      location: "DLF Phase IV, Gurugram",
+      location: "DLF Phase I, Gurugram",
       configuration: ON_REQUEST, // TODO(client): floors / bedrooms
       size: ON_REQUEST, // TODO(client): built-up area
       status: ON_REQUEST, // TODO(client): available / sold / completed

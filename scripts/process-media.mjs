@@ -35,6 +35,8 @@ const images = [
   [L("16.31.20"), "latest", "bedroom-01"],
   [L("16.31.31"), "latest", "bedroom-02"],
   [L("16.42.55"), "latest", "facade-day"],
+  // Upcoming home (architectural render)
+  [path.join(LATEST, "Modern Residence Framed by Lush Greenery.png"), "upcoming", "next-home"],
 ];
 
 // Stills pulled from video. Reel frames carry burnt-in captions at y≈604–664:

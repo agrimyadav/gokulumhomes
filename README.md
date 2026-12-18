@@ -111,7 +111,7 @@ Search the code for `TODO(client)`. In one place:
 | 12 | **Formspree form ID** | Vercel env `FORMSPREE_FORM_ID` | Form asks people to call or WhatsApp instead |
 | 13 | Twitter/Facebook were dropped; add URLs to `site.social` if wanted | `content/site.ts` | Instagram only |
 
-Confirmed and in use: phone and WhatsApp +91 98995 69126, 25+ homes delivered, Instagram `@gokulumhomes`, Gokulum Luxera in DLF Phase IV.
+Confirmed and in use: phone and WhatsApp +91 98995 69126, 25+ homes delivered, Instagram `@gokulumhomes`, Gokulum Luxera in DLF Phase I.
 
 ---
 

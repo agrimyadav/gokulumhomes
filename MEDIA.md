@@ -50,6 +50,12 @@ All: audio removed, 720px wide, 30 fps, `+faststart`, H.264 MP4 (High profile) a
 
 **Not used:** the 20.7s reel itself (captions on every frame). The hero is a single swap in `content/projects.ts` → `gokulum-luxera.video` once the client sends the caption-free reel. Add the new file to `scripts/process-media.mjs` → `videos` and re-run `npm run media`.
 
+## Upcoming home (`public/media/upcoming/`)
+
+| Output | Source | Notes | Used in |
+|---|---|---|---|
+| `next-home.jpg` | `source-media/latest/Modern Residence Framed by Lush Greenery.png` (1452×1083, architectural render) | Converted to JPG | Home → Upcoming section, framed (below the 1920px full-bleed rule), labelled as a visualisation |
+
 ## Older homes
 
 Source: the previous site's folders (`static/images/perojects/projectN/` on `master`), copied to `source-media/projects/projectN/`. Duplicate and near-duplicate shots were left out.

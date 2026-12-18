@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     url: "/",
     title: "Gokulum Homes — Homes, quietly extraordinary.",
     description: site.description,
-    images: [{ url: `/media/og/${ogCover}.jpg`, width: 1200, height: 630, alt: "Living room at Gokulum Luxera, DLF Phase IV" }],
+    images: [{ url: `/media/og/${ogCover}.jpg`, width: 1200, height: 630, alt: "Living room at Gokulum Luxera, DLF Phase I" }],
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
